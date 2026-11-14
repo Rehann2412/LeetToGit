@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetToGit - 30-Day Insights & Analytics</title>
+  <link rel="stylesheet" href="insights.css">
+  <link rel="icon" type="image/png" href="../icons/icon-48.png">
+</head>
+<body>
+  <div class="insights-container">
+    <!-- Top Navigation & Header -->
+    <header class="insights-header">
+      <div class="header-brand">
+        <div class="brand-icon-wrap">
+          <img src="../icons/icon-48.png" alt="LeetToGit Logo" class="brand-icon">
+        </div>
+        <div class="brand-info">
+          <div class="brand-title-row">
+            <h1 class="brand-name">LeetToGit</h1>
+            <span class="page-badge">Insights & Analytics</span>
+          </div>
+          <p class="brand-subtitle">30-Day performance, streaks, and platform mastery</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="user-badge" class="user-badge hidden">
+          <span class="user-dot"></span>
+          <span id="user-name" class="user-name"></span>
+          <span id="user-repo" class="user-repo"></span>
+        </div>
+        <button id="btn-export-insights" class="btn btn-outline" title="Export Solution History as JSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export JSON</span>
+        </button>
+        <button id="btn-refresh" class="btn btn-secondary" title="Refresh Statistics">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Metrics Strip -->
+    <section class="metrics-grid">
+      <div class="metric-card card-total">
+        <div class="metric-header">
+          <span class="metric-label">Total Problems Solved</span>
+          <span class="metric-icon">🎯</span>
+        </div>
+        <div class="metric-value" id="val-total-solved">0</div>
+        <div class="metric-footer">Across all 9 supported platforms</div>
+      </div>
+
+      <div class="metric-card card-streak">
+        <div class="metric-header">
+          <span class="metric-label">Current Streak</span>
+          <span class="metric-icon">🔥</span>
+        </div>
+        <div class="metric-value text-amber" id="val-current-streak">0d</div>
+        <div class="metric-footer" id="streak-sub-text">Keep solving daily to build momentum</div>
+      </div>
+
+      <div class="metric-card card-best-streak">
+        <div class="metric-header">
+          <span class="metric-label">Longest Streak</span>
+          <span class="metric-icon">🏆</span>
+        </div>
+        <div class="metric-value text-emerald" id="val-longest-streak">0d</div>
+        <div class="metric-footer">All-time record consecutive days</div>
+      </div>
+
+      <div class="metric-card card-velocity">
+        <div class="metric-header">
+          <span class="metric-label">30-Day Velocity</span>
+          <span class="metric-icon">⚡</span>
+        </div>
+        <div class="metric-value text-sky" id="val-30d-solved">0</div>
+        <div class="metric-footer" id="val-30d-rate">0.0 solves / active day</div>
+      </div>
+    </section>
+
+    <!-- 30-Day Contribution Heatmap -->
+    <section class="dashboard-panel">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <h2>30-Day Contribution Heatmap</h2>
+        </div>
+        <div class="heatmap-legend">
+          <span>Less</span>
+          <span class="heat-dot level-0" title="0 solves"></span>
+          <span class="heat-dot level-1" title="1 solve"></span>
+          <span class="heat-dot level-2" title="2 solves"></span>
+          <span class="heat-dot level-3" title="3 solves"></span>
+          <span class="heat-dot level-4" title="4+ solves"></span>
+          <span>More</span>
+        </div>
+      </div>
+
+      <div class="heatmap-wrapper">
+        <div id="heatmap-grid" class="heatmap-grid">
+          <!-- Populated by JS -->
+        </div>
+        <div id="heatmap-tooltip" class="heatmap-tooltip">Hover over any day square to see problem details</div>
+      </div>
+    </section>
+
+    <!-- Platform Share & Difficulty Velocity (2-Col) -->
+    <div class="two-col-grid">
+      <!-- 9-Platform Distribution -->
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <h2>Platform Distribution</h2>
+          </div>
+          <span class="panel-sub" id="platform-count-label">9 Platforms</span>
+        </div>
+
+        <div id="platform-distribution-bar" class="multi-progress-bar"></div>
+        <div id="platform-grid" class="platform-cards-grid">
+          <!-- 9 platform cards populated by JS -->
+        </div>
+      </section>
+
+      <!-- Difficulty Velocity -->
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <h2>Difficulty Velocity (30d)</h2>
+          </div>
+          <span class="panel-sub">Solved in last 30 days</span>
+        </div>
+
+        <div class="diff-bars-large">
+          <div class="diff-item-large">
+            <div class="diff-item-header">
+              <span class="badge-diff easy">Easy</span>
+              <span id="count-diff-easy" class="diff-number">0</span>
+            </div>
+            <div class="progress-track-lg"><div id="bar-diff-easy" class="progress-fill easy" style="width: 0%"></div></div>
+          </div>
+
+          <div class="diff-item-large">
+            <div class="diff-item-header">
+              <span class="badge-diff medium">Medium</span>
+              <span id="count-diff-medium" class="diff-number">0</span>
+            </div>
+            <div class="progress-track-lg"><div id="bar-diff-medium" class="progress-fill medium" style="width: 0%"></div></div>
+          </div>
+
+          <div class="diff-item-large">
+            <div class="diff-item-header">
+              <span class="badge-diff hard">Hard</span>
+              <span id="count-diff-hard" class="diff-number">0</span>
+            </div>
+            <div class="progress-track-lg"><div id="bar-diff-hard" class="progress-fill hard" style="width: 0%"></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Topics & Languages (2-Col) -->
+    <div class="two-col-grid">
+      <!-- Top DSA Topics -->
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <h2>Top DSA Topics (30d)</h2>
+          </div>
+        </div>
+        <div id="top-topics-cloud" class="topic-cloud-large">
+          <span class="empty-state">Solve problems to see topic distribution</span>
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <h2>Languages Used (30d)</h2>
+          </div>
+        </div>
+        <div id="languages-list" class="languages-list-large">
+          <span class="empty-state">No language data recorded yet</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Solution History Log Table -->
+    <section class="dashboard-panel">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <h2>Recent Solutions History</h2>
+        </div>
+        <div class="filter-controls">
+          <input type="text" id="log-search" placeholder="Search problem, language, tag..." class="input-search-log">
+          <select id="log-platform-filter" class="select-filter-log">
+            <option value="all">All Platforms</option>
+            <option value="leetcode">LeetCode</option>
+            <option value="geeksforgeeks">GeeksforGeeks</option>
+            <option value="codeforces">Codeforces</option>
+            <option value="hackerrank">HackerRank</option>
+            <option value="codechef">CodeChef</option>
+            <option value="atcoder">AtCoder</option>
+            <option value="hackerearth">HackerEarth</option>
+            <option value="neetcode">NeetCode</option>
+            <option value="interviewbit">InterviewBit</option>
+          </select>
+          <select id="log-diff-filter" class="select-filter-log">
+            <option value="all">All Difficulties</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="solutions-table-wrap">
+        <table class="solutions-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Problem</th>
+              <th>Difficulty</th>
+              <th>Language</th>
+              <th>Runtime / Memory</th>
+              <th>Synced</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="solutions-table-body">
+            <tr>
+              <td colspan="7" class="table-empty">Loading synced solutions...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Companion Mobile App Promotion: Be Focused – Brainpex by GlyIQ -->
+    <section class="insights-promo-banner">
+      <div class="insights-promo-inner">
+        <a href="https://play.google.com/store/apps/details?id=com.glyiq.brainpex" target="_blank" class="insights-promo-qr" title="Scan with phone to get Brainpex on Google Play">
+          <img src="../icons/brainpex-qr.png" alt="BrainPex QR Code" class="insights-qr-img">
+          <span class="qr-scan-badge">Scan QR</span>
+        </a>
+
+        <div class="insights-promo-info">
+          <div class="insights-promo-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>OFFICIAL COMPANION APP</span>
+          </div>
+          <h2 class="insights-promo-title">Be Focused – Brainpex</h2>
+          <p class="insights-promo-desc">
+            Build unshakeable problem-solving consistency. Track your daily coding streaks, run deep-work Pomodoro sprints, and master peak focus on mobile.
+          </p>
+          <div class="insights-promo-features">
+            <span class="promo-feature-pill">🔥 Streak Tracking</span>
+            <span class="promo-feature-pill">⏳ Deep Focus Timers</span>
+            <span class="promo-feature-pill">🎯 Goal Consistency</span>
+            <span class="promo-feature-pill">🛡️ Zero Distractions</span>
+          </div>
+        </div>
+
+        <div class="insights-promo-action">
+          <a href="https://play.google.com/store/apps/details?id=com.glyiq.brainpex" target="_blank" class="btn-join-app">
+            <span>Join App</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <span class="promo-store-text">Available on Google Play</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solid Divider Line & Developer Footer -->
+    <footer class="insights-footer">
+      <div class="solid-divider-line"></div>
+      <div class="insights-footer-row">
+        <div class="insights-footer-left">
+          <span class="footer-dev-text">Made by dev for devs · <a href="https://rehan.hindimea.com/" target="_blank" class="footer-brand-link">Rehan</a>·</span>
+          <span class="footer-sep">·</span>
+          <span>Be Focused - <a href="https://play.google.com/store/apps/details?id=com.glyiq.brainpex" target="_blank" class="footer-app-link">Join App ↗</a></span>
+        </div>
+
+        <div class="insights-footer-right">
+          <div class="footer-community-wrap">
+            <a href="https://news.glyiq.com/" target="_blank" class="footer-community-link">AI Community ↗</a>
+          </div>
+          <div class="footer-social-bar">
+            <a href="https://www.linkedin.com/company/GlyIQ" target="_blank" class="footer-social-icon" title="LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/gly.iq" target="_blank" class="footer-social-icon" title="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://whatsapp.com/channel/0029Vb7AILQ1SWt5hpkAIu2T" target="_blank" class="footer-social-icon" title="WhatsApp Channel">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/utils.js"></script>
+  <script src="insights.js"></script>
+</body>
+</html>

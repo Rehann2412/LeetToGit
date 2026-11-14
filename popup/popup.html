@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetToGit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon-wrap">
+          <img src="../icons/icon-48.png" alt="LeetToGit Logo" class="brand-icon">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">LeetToGit</span>
+        </div>
+      </div>
+      <div id="header-user-status" class="header-status">
+        <span id="connection-indicator" class="status-dot offline"></span>
+        <span id="header-status-text" class="status-label">Offline</span>
+      </div>
+    </header>
+
+    <!-- Top Navigation Tabs (visible when authenticated) -->
+    <nav id="app-nav" class="nav-tabs hidden">
+      <button class="nav-tab active" data-tab="dashboard" title="Dashboard">
+        <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </button>
+
+      <button class="nav-tab nav-tab-insights" data-tab="insights" title="Open 30-Day Insights & Analytics in New Tab">
+        <svg class="tab-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>Insights</span>
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="tab-ext-icon">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </button>
+
+      <button class="nav-tab" data-tab="history" title="History">
+        <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>History</span>
+        <span id="history-count-badge" class="badge">0</span>
+      </button>
+
+      <button class="nav-tab" data-tab="queue" title="Queue">
+        <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+        <span>Queue</span>
+        <span id="queue-count-badge" class="badge badge-amber hidden">0</span>
+      </button>
+
+      <button class="nav-tab" data-tab="settings" title="Settings">
+        <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: AUTHENTICATION / SETUP -->
+    <main id="view-setup" class="view">
+      <div class="setup-card">
+        <div class="setup-icon-wrap">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </div>
+        <h2>Connect GitHub</h2>
+        <p class="setup-sub">Direct token authentication with zero intermediary servers.</p>
+
+        <div class="form-group">
+          <label for="input-token">Personal Access Token</label>
+          <div class="input-with-action">
+            <input type="password" id="input-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+            <button id="btn-toggle-token-visibility" type="button" class="btn-icon" title="Show/Hide">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <div class="field-hint-row">
+            <span>Requires <code>repo</code> scope</span>
+            <a href="https://github.com/settings/tokens/new?description=LeetToGit&scopes=repo" target="_blank" class="link">Generate Token ↗</a>
+          </div>
+        </div>
+
+        <button id="btn-verify-token" class="btn btn-primary w-full">
+          <span class="btn-text">Verify & Connect</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+
+        <div class="privacy-callout">
+          <div class="callout-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div class="callout-text">
+            <strong>100% Client-Side Privacy:</strong> Your token is stored locally on this machine and used exclusively to communicate directly with <code>api.github.com</code>.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: REPO SELECTION -->
+    <main id="view-repo-select" class="view hidden">
+      <div class="setup-card">
+        <div class="setup-icon-wrap icon-cyan">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <h2>Select Repository</h2>
+        <p class="setup-sub">Choose where your solutions will be synced automatically.</p>
+
+        <div class="tab-pill-group">
+          <button id="pill-existing-repo" class="pill active">Existing Repo</button>
+          <button id="pill-new-repo" class="pill">Create New</button>
+        </div>
+
+        <!-- Option A: Existing Repo -->
+        <div id="section-existing-repo" class="form-group">
+          <label for="select-repo">Target Repository</label>
+          <div class="custom-select-wrap">
+            <select id="select-repo" class="form-select">
+              <option value="" disabled selected>Loading repositories...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Option B: New Repo -->
+        <div id="section-new-repo" class="hidden">
+          <div class="form-group">
+            <label for="input-new-repo-name">Repository Name</label>
+            <input type="text" id="input-new-repo-name" placeholder="leetcode-solutions" value="leetcode-solutions">
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Private Repository</span>
+              <span class="toggle-sub">Recommended to keep solutions private</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-repo-private" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <button id="btn-confirm-repo" class="btn btn-primary w-full">
+          <span class="btn-text">Confirm & Get Started</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </div>
+    </main>
+
+    <!-- VIEW 3: MAIN DASHBOARD -->
+    <main id="view-dashboard" class="view hidden">
+      <!-- Active Target Repository Header -->
+      <div class="active-repo-banner">
+        <div class="repo-meta-left">
+          <div class="repo-icon-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </div>
+          <div class="repo-info">
+            <span class="repo-label">Target Repository</span>
+            <a id="dashboard-repo-link" href="#" target="_blank" class="repo-link" title="Open repository on GitHub">loading...</a>
+          </div>
+        </div>
+        <button id="btn-quick-sync" class="btn btn-sm btn-accent" title="Extract and push solution from the active LeetCode/GFG tab">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>Manual Sync</span>
+        </button>
+      </div>
+
+      <!-- Hero Stat & 9-Platform Matrix -->
+      <div class="stats-overview">
+        <div class="stat-card total-card-hero">
+          <div class="stat-header">
+            <span class="stat-name">Total Solved</span>
+            <span class="stat-icon">🎯</span>
+          </div>
+          <div class="total-row">
+            <span class="stat-val" id="stat-total">0</span>
+            <div class="total-sub-tags">
+              <span id="hero-streak-tag" class="streak-pill">🔥 0d streak</span>
+              <span id="hero-30d-tag" class="month-pill">30d: 0</span>
+            </div>
+          </div>
+          <button id="btn-open-insights" class="btn-insights-banner" type="button" title="Open full 30-day analytics & streak heatmap in new tab">
+            <span>📊 View 30-Day Insights & Heatmap</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="platform-matrix-header" id="platform-matrix-header" title="Click to fold/expand platforms">
+          <div class="matrix-header-title-wrap">
+            <span>Supported Platforms (9)</span>
+            <span class="matrix-fold-chevron" id="plat-fold-chevron">▲</span>
+          </div>
+          <span class="matrix-hint" id="plat-fold-hint">Click card to filter</span>
+        </div>
+        <div id="platform-matrix" class="platform-matrix">
+          <!-- Dynamically populated by JS for all 9 platforms -->
+        </div>
+      </div>
+
+      <!-- Difficulty Breakdown Bars -->
+      <div class="difficulty-section">
+        <div class="diff-header">
+          <span>Difficulty Distribution</span>
+        </div>
+        <div class="diff-bars">
+          <div class="diff-item">
+            <div class="diff-label-row">
+              <span class="badge-diff easy">Easy</span>
+              <span id="stat-easy-count" class="diff-num">0</span>
+            </div>
+            <div class="progress-track"><div id="bar-easy" class="progress-fill easy" style="width: 0%"></div></div>
+          </div>
+          <div class="diff-item">
+            <div class="diff-label-row">
+              <span class="badge-diff medium">Medium</span>
+              <span id="stat-medium-count" class="diff-num">0</span>
+            </div>
+            <div class="progress-track"><div id="bar-medium" class="progress-fill medium" style="width: 0%"></div></div>
+          </div>
+          <div class="diff-item">
+            <div class="diff-label-row">
+              <span class="badge-diff hard">Hard</span>
+              <span id="stat-hard-count" class="diff-num">0</span>
+            </div>
+            <div class="progress-track"><div id="bar-hard" class="progress-fill hard" style="width: 0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Promotion: BrainPex (Foldable) -->
+      <div class="promo-card" id="promo-card">
+        <button type="button" id="btn-toggle-promo" class="promo-fold-btn" title="Toggle BrainPex Promo" aria-label="Toggle promotion visibility">
+          <svg class="fold-chevron" id="promo-fold-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+
+        <!-- Full Expanded View -->
+        <div class="promo-card-body" id="promo-card-body">
+          <a href="https://play.google.com/store/apps/details?id=com.glyiq.brainpex" target="_blank" class="promo-qr-wrap" title="Scan with phone to install BrainPex">
+            <img src="../icons/brainpex-qr.png" alt="BrainPex QR Code" class="promo-qr-img">
+          </a>
+          <div class="promo-content">
+            <div class="promo-badge">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>MOBILE COMPANION</span>
+            </div>
+            <h3 class="promo-title">BrainPex App</h3>
+            <p class="promo-subtitle">Master deep focus & coding streaks on mobile.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.glyiq.brainpex" target="_blank" class="promo-btn">
+              <span>Google Play</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Collapsed Slim Bar View -->
+        <div class="promo-card-collapsed" id="promo-card-collapsed">
+          <div class="promo-collapsed-left">
+            <span class="promo-mini-bolt">⚡</span>
+            <span class="promo-collapsed-title">BrainPex App</span>
+          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.glyiq.brainpex" target="_blank" class="promo-btn-mini" title="Download on Google Play">
+            <span>Get App ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Recent Sync History -->
+      <div class="history-section">
+        <div class="section-title-row">
+          <h3>Recent Solutions</h3>
+          <button id="btn-refresh-dashboard" class="btn-text-action" title="Refresh Dashboard Stats">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+        <div id="history-list" class="history-list">
+          <div class="empty-state">No submissions synced yet. Solve a problem on LeetCode or GeeksforGeeks to get started!</div>
+        </div>
+      </div>
+
+      <!-- Solid Divider Line & Developer Footer -->
+      <footer class="app-solid-footer">
+        <div class="solid-divider-line"></div>
+        <div class="footer-dev-row">
+          <span class="footer-dev-text">Made by dev for devs · <a href="https://rehan.hindimea.com/" target="_blank" class="footer-brand-link">Rehan</a>·</span>
+          <div class="footer-social-bar">
+            <a href="https://www.linkedin.com/company/GlyIQ" target="_blank" class="footer-social-icon" title="LinkedIn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/gly.iq" target="_blank" class="footer-social-icon" title="Instagram">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://whatsapp.com/channel/0029Vb7AILQ1SWt5hpkAIu2T" target="_blank" class="footer-social-icon" title="WhatsApp Channel">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-extra-row">
+          <span>Be Focused - <a href="https://play.google.com/store/apps/details?id=com.glyiq.brainpex" target="_blank" class="footer-app-link">Join App ↗</a></span>
+          <span><a href="https://news.glyiq.com/" target="_blank" class="footer-community-link">AI Community ↗</a></span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- VIEW: FULL HISTORY & DETAILS -->
+    <main id="view-history" class="view hidden">
+      <div class="history-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="history-search" placeholder="Search problems, topics, language..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="filter-row">
+          <div class="custom-select-wrap">
+            <select id="history-platform-filter" class="form-select-sm">
+              <option value="all">All Platforms</option>
+              <option value="leetcode">LeetCode</option>
+              <option value="geeksforgeeks">GeeksforGeeks</option>
+              <option value="codeforces">Codeforces</option>
+              <option value="hackerrank">HackerRank</option>
+              <option value="codechef">CodeChef</option>
+              <option value="atcoder">AtCoder</option>
+              <option value="hackerearth">HackerEarth</option>
+              <option value="neetcode">NeetCode</option>
+              <option value="interviewbit">InterviewBit</option>
+            </select>
+          </div>
+          <div class="custom-select-wrap">
+            <select id="history-diff-filter" class="form-select-sm">
+              <option value="all">All Difficulties</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-summary-bar">
+        <span id="history-summary-text">Showing 0 solutions</span>
+        <button id="btn-export-history" class="btn-text-action" title="Export solution list as JSON">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export JSON</span>
+        </button>
+      </div>
+
+      <div id="full-history-list" class="full-history-list">
+        <div class="empty-state">No solutions synced yet.</div>
+      </div>
+    </main>
+
+    <!-- VIEW 4: QUEUE STATUS -->
+    <main id="view-queue" class="view hidden">
+      <div class="queue-header-actions">
+        <div>
+          <h3>Pending Sync Queue</h3>
+          <p class="queue-sub">Offline solutions are automatically synced once online</p>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-retry-failed" class="btn btn-sm btn-secondary">Retry Failed</button>
+          <button id="btn-clear-completed" class="btn btn-sm btn-outline">Clear Done</button>
+        </div>
+      </div>
+      <div id="queue-list" class="queue-list">
+        <div class="empty-state">Queue is empty. Everything is synced! 🚀</div>
+      </div>
+    </main>
+
+    <!-- VIEW 5: SETTINGS -->
+    <main id="view-settings" class="view hidden">
+      <div class="settings-container">
+        <!-- Target Settings -->
+        <div class="settings-group">
+          <div class="settings-group-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <h4>Repository & Branch</h4>
+          </div>
+
+          <div class="form-group">
+            <label for="settings-repo-select">Target Repository</label>
+            <div class="custom-select-wrap">
+              <select id="settings-repo-select" class="form-select"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="settings-branch-input">Branch (default: auto)</label>
+            <input type="text" id="settings-branch-input" placeholder="main" spellcheck="false">
+          </div>
+        </div>
+
+        <!-- File Organization -->
+        <div class="settings-group">
+          <div class="settings-group-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <h4>File Organization</h4>
+          </div>
+
+          <div class="form-group">
+            <label for="select-dir-structure">Directory Structure</label>
+            <div class="custom-select-wrap">
+              <select id="select-dir-structure" class="form-select">
+                <option value="default">Default (0001-two-sum/two-sum.cpp)</option>
+                <option value="difficulty">By Difficulty (Easy/0001-two-sum/two-sum.cpp)</option>
+                <option value="platform">By Platform (LeetCode/Easy/0001-two-sum/two-sum.cpp)</option>
+                <option value="topic">By Topic (Array/0001-two-sum/two-sum.cpp)</option>
+                <option value="flat">Flat (0001-two-sum.cpp)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-commit-template">Commit Message Template</label>
+            <input type="text" id="input-commit-template" value="Solved {title} ({difficulty}) [{platform}] - {stats}" spellcheck="false">
+            <div class="chips-row">
+              <span class="chip" data-var="{title}">{title}</span>
+              <span class="chip" data-var="{difficulty}">{difficulty}</span>
+              <span class="chip" data-var="{platform}">{platform}</span>
+              <span class="chip" data-var="{runtime}">{runtime}</span>
+              <span class="chip" data-var="{memory}">{memory}</span>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Auto README.md</span>
+              <span class="toggle-sub">Create problem description README inside folder</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-auto-readme" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Platform Toggles -->
+        <div class="settings-group">
+          <div class="settings-group-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <h4>Platforms Enabled (9)</h4>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/LeetCode_logo_black.png" alt="LeetCode"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">LeetCode</span>
+                <span class="toggle-sub">leetcode.com</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-leetcode" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/GeeksForGeeks_logo.png" alt="GeeksforGeeks"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">GeeksforGeeks</span>
+                <span class="toggle-sub">geeksforgeeks.org</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-gfg" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/Codeforces.png" alt="Codeforces"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">Codeforces</span>
+                <span class="toggle-sub">codeforces.com</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-codeforces" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/HackerRank_logo.png" alt="HackerRank"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">HackerRank</span>
+                <span class="toggle-sub">hackerrank.com</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-hackerrank" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/CodeChef.png" alt="CodeChef"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">CodeChef</span>
+                <span class="toggle-sub">codechef.com</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-codechef" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/AtCoder.png" alt="AtCoder"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">AtCoder</span>
+                <span class="toggle-sub">atcoder.jp</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-atcoder" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/HackerEarth_logo.png" alt="HackerEarth"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">HackerEarth</span>
+                <span class="toggle-sub">hackerearth.com</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-hackerearth" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/neetcode-icon-filled-256.webp" alt="NeetCode"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">NeetCode</span>
+                <span class="toggle-sub">neetcode.io</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-neetcode" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-left">
+              <span class="plat-logo-wrap"><img src="../Plateform Logos/InterviewBit.png" alt="InterviewBit"></span>
+              <div class="toggle-text">
+                <span class="toggle-title">InterviewBit</span>
+                <span class="toggle-sub">interviewbit.com</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-enable-interviewbit" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="settings-group danger-group">
+          <div class="settings-group-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <h4>Danger Zone</h4>
+          </div>
+          <button id="btn-disconnect" class="btn btn-danger w-full">
+            <span>Disconnect GitHub Account</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Global Toast Alert in Popup -->
+    <div id="popup-alert" class="popup-alert hidden"></div>
+  </div>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/utils.js"></script>
+  <script src="../lib/github-api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

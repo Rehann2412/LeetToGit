@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - LeetToGit</title>
+  <link rel="stylesheet" href="privacy.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-title">LeetToGit</span>
+      </div>
+      <div class="badge">Privacy-First Architecture</div>
+    </header>
+
+    <main class="content">
+      <h1>Privacy Policy</h1>
+      <p class="last-updated">Last updated: September 13, 2026</p>
+
+      <section class="card highlight-card">
+        <h2>1. Zero-Backend Architecture (Our Core Principle)</h2>
+        <p>
+          Unlike legacy extensions that route your authentication tokens through third-party proxy servers
+          or intermediary web applications, <strong>LeetToGit operates with strictly zero external servers</strong>.
+        </p>
+        <ul>
+          <li>All network calls originate entirely within your local browser sandbox.</li>
+          <li>The only external network API contacted is GitHub's official REST API (<code>https://api.github.com</code>).</li>
+          <li>No developer-operated server, analytics endpoint, or cloud database ever intercepts, stores, or handles your data.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2. Data Collection & Telemetry</h2>
+        <p><strong>We collect zero personal data, analytics, or behavioral telemetry.</strong></p>
+        <ul>
+          <li><strong>No Tracking:</strong> We do not track page views, feature usage, clicks, IP addresses, or browser footprints.</li>
+          <li><strong>No Third-Party SDKs:</strong> No Google Analytics, advertising pixels, or bug trackers are bundled in the extension.</li>
+          <li><strong>No Web History:</strong> The extension does not inspect or log your browsing history. Scripts only activate on explicitly declared coding problem tabs to detect passed submissions.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Credential & Data Storage</h2>
+        <ul>
+          <li>
+            <strong>GitHub Personal Access Token:</strong> Stored strictly in your browser's local sandbox storage (<code>chrome.storage.local</code>).
+            It is passed only via standard Authorization headers directly to GitHub's official servers.
+          </li>
+          <li>
+            <strong>Local Problem Statistics & Streak:</strong> Problem counts, timestamps, and submission records are stored strictly in local browser storage on your device.
+          </li>
+          <li>
+            <strong>Complete Erasure:</strong> You can wipe all stored credentials and local data at any time by clicking "Disconnect GitHub Account" in the extension settings or by uninstalling the extension.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>4. Chrome Extension Permissions</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Functional Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>storage</code></td>
+                <td>Saves Personal Access Token, repository preferences, and local stats on your device.</td>
+              </tr>
+              <tr>
+                <td><code>alarms</code></td>
+                <td>Schedules background retry attempts for queued offline submissions.</td>
+              </tr>
+              <tr>
+                <td><code>activeTab</code></td>
+                <td>Identifies active coding problems to power the context-aware Manual Sync feature.</td>
+              </tr>
+              <tr>
+                <td>Host Permissions</td>
+                <td>Allows content scripts to detect accepted submissions on supported coding websites and push files directly to GitHub API.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5. Open Source Transparency</h2>
+        <p>
+          LeetToGit is built with complete code transparency. The entire codebase can be inspected on GitHub to verify that no secondary network calls or data leaks exist.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>6. Developer & Community</h2>
+        <p>
+          Made by dev for devs · <a href="https://rehan.hindimea.com/" target="_blank" rel="noopener">Rehan</a> ·
+          <a href="https://news.glyiq.com/" target="_blank" rel="noopener">AI Community ↗</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 LeetToGit. Built with privacy and user ownership at the core.</p>
+    </footer>
+  </div>
+</body>
+</html>

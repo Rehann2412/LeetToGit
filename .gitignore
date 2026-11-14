@@ -1,0 +1,33 @@
+# Large Media & Diagnostic Recordings
+error/
+*.mp4
+*.mkv
+*.mov
+
+# Built Packages & Distribution Archives
+*.zip
+*.crx
+dist/
+dist-cws/
+
+# Node & Package Manager Artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Secrets (Defensive)
+.env
+.env.*
+*.pem
+*.key
+*token*
+*secret*
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
