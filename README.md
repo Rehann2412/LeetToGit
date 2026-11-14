@@ -1,8 +1,34 @@
 # LeetToGit 🚀
 
-> **Automatically sync your solutions from LeetCode, GeeksforGeeks, Codeforces, HackerRank, CodeChef, AtCoder, HackerEarth, NeetCode, and InterviewBit directly to your personal GitHub repository – with zero privacy risk.**
+<p align="center">
+  <img src="icons/icon-128.png" alt="LeetToGit Logo" width="96"/>
+</p>
 
-![LeetToGit Banner](icons/icon-128.png)
+<p align="center">
+  <b>Automatically sync your solutions from LeetCode, GeeksforGeeks, Codeforces, HackerRank, CodeChef, AtCoder, HackerEarth, NeetCode, and InterviewBit directly to your personal GitHub repository – with zero privacy risk.</b>
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci" target="_blank">
+    <img src="https://img.shields.io/badge/Chrome_Web_Store-Add_to_Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Add to Chrome" />
+  </a>
+  <a href="https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci" target="_blank">
+    <img src="https://img.shields.io/chrome-web-store/v/hbahleecmmifncfpheljgegdiolnnmci?style=for-the-badge&logo=googlechrome&logoColor=white&label=Version" alt="Chrome Web Store Version" />
+  </a>
+  <a href="https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci" target="_blank">
+    <img src="https://img.shields.io/chrome-web-store/users/hbahleecmmifncfpheljgegdiolnnmci?style=for-the-badge&logo=googlechrome&logoColor=white&label=Active%20Users" alt="Active Users" />
+  </a>
+  <img src="https://img.shields.io/badge/Manifest-V3-orange?style=for-the-badge" alt="Manifest V3" />
+  <img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" alt="MIT License" />
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci">
+    📦 <b>Install LeetToGit from Chrome Web Store (1-Click Install) ↗</b>
+  </a>
+</p>
+
+---
 
 LeetToGit is a modern, privacy-first Manifest V3 Chrome extension rebuilt from the ground up. It fixes the systemic issues found in legacy extensions (such as LeetHub v2) by completely eliminating third-party proxy servers, over-scoped permissions, Git merge conflicts, and flaky DOM detection.
 
@@ -44,7 +70,25 @@ LeetToGit is a modern, privacy-first Manifest V3 Chrome extension rebuilt from t
 
 ---
 
-## 🛠️ Installation (Developer Mode / Load Unpacked)
+## 🛠️ Installation
+
+### 🌐 Option 1: Chrome Web Store (Recommended - 1 Click)
+
+The quickest and easiest way to use LeetToGit is directly from the official Chrome Web Store:
+
+<p align="left">
+  <a href="https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci" target="_blank">
+    <img src="https://img.shields.io/badge/Chrome_Web_Store-Install_Now-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install from Chrome Web Store" />
+  </a>
+</p>
+
+👉 **[Download & Add to Chrome on Chrome Web Store ↗](https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci)**
+
+Works seamlessly on Google Chrome, Brave, Arc, Microsoft Edge, and all Chromium browsers.
+
+---
+
+### 💻 Option 2: Developer Mode (Load Unpacked from Source)
 
 1. Open Google Chrome (or any Chromium browser like Brave, Edge).
 2. Navigate to `chrome://extensions/`.

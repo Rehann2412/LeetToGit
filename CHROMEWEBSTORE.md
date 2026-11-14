@@ -5,6 +5,8 @@
 ## 📋 1. Listing Metadata (Copy & Paste)
 
 - **Extension Name:** `LeetToGit - Multi-Platform Coding to GitHub` (43 chars)
+- **Store URL:** `https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci`
+- **Extension ID:** `hbahleecmmifncfpheljgegdiolnnmci`
 - **Version:** `1.1.1`
 - **Summary / Short Description:** `Automatically sync accepted coding solutions from competitive programming platforms directly to your personal GitHub repository.` (128 chars – strictly under the 132 character limit)
 - **Category:** `Developer Tools`
