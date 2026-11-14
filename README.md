@@ -30,7 +30,18 @@
 
 ---
 
-LeetToGit is a modern, privacy-first Manifest V3 Chrome extension rebuilt from the ground up. It fixes the systemic issues found in legacy extensions (such as LeetHub v2) by completely eliminating third-party proxy servers, over-scoped permissions, Git merge conflicts, and flaky DOM detection.
+## 📖 About LeetToGit
+
+**LeetToGit** is a modern, privacy-first Manifest V3 Chrome extension designed to automatically sync your accepted coding solutions from top competitive programming and technical interview platforms directly to your personal GitHub repository.
+
+Building a consistent, public portfolio of your problem-solving journey shouldn't require manual copying and pasting. LeetToGit bridges the gap between practice platforms and your GitHub profile with zero friction, zero tracking, and zero backend servers.
+
+### 💡 Why LeetToGit?
+
+- 🔒 **100% Client-Side Privacy**: Unlike legacy tools that route your sensitive GitHub tokens through third-party Heroku or Gatekeeper proxy servers, LeetToGit communicates directly from your browser to `api.github.com`. Your token never leaves your device.
+- 🔁 **Automatic Conflict Recovery**: Submitting multiple problems in quick succession often causes Git 409 conflict errors. LeetToGit's serial upload queue automatically re-fetches the latest branch SHA and retries until your commit is cleanly merged.
+- 📁 **Clean Portfolio Architecture**: Every solution is neatly organized with Shields.io badges, problem difficulty, category tags, runtime stats, and multi-language support (C++, Python, Java, etc. coexist in the same problem folder).
+- 📊 **Insightful Progress Tracking**: Includes a full 30-day contribution heatmap, streak counter, platform distribution charts, and topic analysis directly in the extension popup and analytics dashboard.
 
 ---
 
