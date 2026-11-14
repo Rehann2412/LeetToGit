@@ -15,9 +15,6 @@
   <a href="https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci" target="_blank">
     <img src="https://img.shields.io/chrome-web-store/v/hbahleecmmifncfpheljgegdiolnnmci?style=for-the-badge&logo=googlechrome&logoColor=white&label=Version" alt="Chrome Web Store Version" />
   </a>
-  <a href="https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci" target="_blank">
-    <img src="https://img.shields.io/chrome-web-store/users/hbahleecmmifncfpheljgegdiolnnmci?style=for-the-badge&logo=googlechrome&logoColor=white&label=Active%20Users" alt="Active Users" />
-  </a>
   <img src="https://img.shields.io/badge/Manifest-V3-orange?style=for-the-badge" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" alt="MIT License" />
 </p>
