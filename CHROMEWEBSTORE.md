@@ -7,7 +7,7 @@
 - **Extension Name:** `LeetToGit - Multi-Platform Coding to GitHub` (43 chars)
 - **Store URL:** `https://chromewebstore.google.com/detail/leettogit-multi-platform/hbahleecmmifncfpheljgegdiolnnmci`
 - **Extension ID:** `hbahleecmmifncfpheljgegdiolnnmci`
-- **Version:** `1.1.1`
+- **Version:** `1.1.2`
 - **Summary / Short Description:** `Automatically sync accepted coding solutions from competitive programming platforms directly to your personal GitHub repository.` (128 chars – strictly under the 132 character limit)
 - **Category:** `Developer Tools`
 - **Primary Language:** `English`
@@ -105,7 +105,7 @@ Fill out the **Privacy practices** tab in the Chrome Developer Dashboard as foll
 
 The production distribution archive is generated using `node package-extension.js`:
 
-- **Package File:** `LeetToGit-v1.1.1.zip`
+- **Package File:** `LeetToGit-v1.1.2.zip`
 - **Size:** ~469 KB (Excludes 59.5 MB diagnostic videos, test suites, and internal docs)
 - **Manifest:** Manifest V3 compliant (`manifest_version: 3`)
 - **Root Files:** `manifest.json`, `service-worker.js`, `popup/`, `content/`, `lib/`, `icons/`, `Plateform Logos/`
@@ -121,7 +121,7 @@ node package-extension.js
 
 1. Open the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 2. Click on the **LeetToGit** extension item.
-3. In the left navigation, click **Package** and upload the new package `LeetToGit-v1.1.1.zip` (located at `c:\Users\Lenovo\Downloads\LeetToGit\LeetToGit-v1.1.1.zip`).
+3. In the left navigation, click **Package** and upload the new package `LeetToGit-v1.1.2.zip` (located at `c:\Users\Lenovo\Downloads\LeetToGit\LeetToGit-v1.1.2.zip`).
 4. In the left navigation, click **Store listing** and paste the updated, clean Detailed Description from Section 2 (which eliminates all keyword spamming / Yellow Argon flags).
 5. In the left navigation, click **Privacy practices**, verify the justifications, and tick the 3 certification checkboxes at the bottom.
 6. Click **Save draft** and then **Submit for review**.

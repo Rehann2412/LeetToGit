@@ -4,6 +4,7 @@
 
 const assert = require('assert');
 const fs = require('fs');
+const path = require('path');
 
 // Mock browser globals for Node.js environment
 global.chrome = {
@@ -29,9 +30,10 @@ global.chrome = {
 // Load dependencies
 require('../lib/constants.js');
 require('../lib/utils.js');
+require('../lib/github-api.js');
 require('../lib/upload-queue.js');
 
-const { CONSTANTS, UTILS, UploadQueue } = global;
+const { CONSTANTS, UTILS, GitHubAPI, UploadQueue } = global;
 
 console.log('--- Test 1: Verify All 9 Platforms Defined ---');
 const expectedPlatforms = [
@@ -48,7 +50,6 @@ expectedPlatforms.forEach(p => {
   assert(meta.color && meta.color.startsWith('#'), `Platform ${p} must have hex color`);
   assert(meta.badge && meta.badge.includes('img.shields.io'), `Platform ${p} must have shields badge`);
   assert(meta.logoImg, `Platform ${p} must have logoImg`);
-  const path = require('path');
   const fullLogoPath = path.join(__dirname, '..', meta.logoImg);
   assert(fs.existsSync(fullLogoPath), `Logo file must exist on disk: ${fullLogoPath}`);
 });
@@ -65,18 +66,13 @@ console.log('✅ 30-day key generator validated.');
 
 console.log('--- Test 3: Verify Streak Calculations ---');
 const mockDaily = {};
-// Today solved 2
 mockDaily[todayKey] = 2;
-// Yesterday solved 3
 const yesterday = new Date();
 yesterday.setDate(yesterday.getDate() - 1);
-const yesterdayKey = UTILS.formatDateKey(yesterday.getTime());
-mockDaily[yesterdayKey] = 3;
-// Day before yesterday solved 1
+mockDaily[UTILS.formatDateKey(yesterday.getTime())] = 3;
 const dayBefore = new Date();
 dayBefore.setDate(dayBefore.getDate() - 2);
-const dayBeforeKey = UTILS.formatDateKey(dayBefore.getTime());
-mockDaily[dayBeforeKey] = 1;
+mockDaily[UTILS.formatDateKey(dayBefore.getTime())] = 1;
 
 const streakRes = UTILS.calculateStreaks(mockDaily);
 assert.strictEqual(streakRes.currentStreak, 3, 'Current streak should be 3');
@@ -108,8 +104,8 @@ expectedPlatforms.forEach(p => {
 });
 console.log('✅ Multi-platform commit messages and folder paths validated.');
 
-console.log('--- Test 5: Verify UploadQueue Stats Tracking ---');
 (async function () {
+  console.log('--- Test 5: Verify UploadQueue Stats Tracking ---');
   const uq = new UploadQueue();
   const initialStats = await uq.getStats();
   assert(initialStats.platforms, 'Stats must include platforms object');
@@ -117,7 +113,6 @@ console.log('--- Test 5: Verify UploadQueue Stats Tracking ---');
     assert(typeof initialStats.platforms[p] === 'number', `platforms.${p} must be a number`);
   });
 
-  // Simulate updating stats for Codeforces submission
   await uq.updateStats({
     platform: 'codeforces',
     problemId: '1941D',
@@ -132,7 +127,86 @@ console.log('--- Test 5: Verify UploadQueue Stats Tracking ---');
   assert.strictEqual(updatedStats.total, 1, 'Total must be 1');
   assert.strictEqual(updatedStats.platforms.codeforces, 1, 'Codeforces count must be 1');
   assert(updatedStats.dailyActivity[todayKey] >= 1, 'Today daily activity must be at least 1');
-
   console.log('✅ UploadQueue stats and dailyActivity verified.');
+
+  console.log('--- Test 6: Verify Multi-Language Queue Deduplication & Concurrency ---');
+  global.chrome.storage.local._data = {};
+  const uq2 = new UploadQueue();
+  const [resCpp, resPy, resCppDup] = await Promise.all([
+    uq2.enqueue({
+      platform: 'leetcode',
+      problemId: '1',
+      problemTitle: 'Two Sum',
+      language: 'cpp',
+      code: 'class Solution {};'
+    }),
+    uq2.enqueue({
+      platform: 'leetcode',
+      problemId: '1',
+      problemTitle: 'Two Sum',
+      language: 'python3',
+      code: 'class Solution: pass'
+    }),
+    uq2.enqueue({
+      platform: 'leetcode',
+      problemId: '1',
+      problemTitle: 'Two Sum',
+      language: 'cpp',
+      code: 'class Solution {};'
+    })
+  ]);
+
+  assert.strictEqual(resCpp.queued, true, 'C++ Two Sum must queue');
+  assert.strictEqual(resPy.queued, true, 'Python3 Two Sum must queue alongside C++');
+  assert.strictEqual(resCppDup.queued, false, 'Duplicate C++ Two Sum in queue must be rejected');
+  assert.strictEqual(resCppDup.reason, 'duplicate_queued');
+  const queueAfter = await uq2.getQueue();
+  assert.strictEqual(queueAfter.length, 2, 'Both C++ and Python3 items must be preserved under concurrent enqueue');
+  console.log('✅ Multi-language deduplication and concurrent enqueue verified.');
+
+  console.log('--- Test 7: Verify updateOnCodeChange Toggle ---');
+  global.chrome.storage.local._data = {};
+  const uq3 = new UploadQueue();
+  const firstSub = {
+    platform: 'leetcode',
+    problemId: '1',
+    problemTitle: 'Two Sum',
+    language: 'cpp',
+    code: 'class Solution { int a = 1; };'
+  };
+  await uq3.updateStats(firstSub);
+
+  // Default updateOnCodeChange = false -> skip
+  const skipRes = await uq3.enqueue({
+    platform: 'leetcode',
+    problemId: '1',
+    problemTitle: 'Two Sum',
+    language: 'cpp',
+    code: 'class Solution { int a = 2; };'
+  });
+  assert.strictEqual(skipRes.queued, false, 'Should skip when updateOnCodeChange is false');
+
+  // Enable updateOnCodeChange = true -> allow when codeHash differs
+  await global.chrome.storage.local.set({
+    [CONSTANTS.STORAGE_KEYS.SETTINGS]: Object.assign({}, CONSTANTS.DEFAULT_SETTINGS, { updateOnCodeChange: true })
+  });
+  const updateRes = await uq3.enqueue({
+    platform: 'leetcode',
+    problemId: '1',
+    problemTitle: 'Two Sum',
+    language: 'cpp',
+    code: 'class Solution { int a = 2; };'
+  });
+  assert.strictEqual(updateRes.queued, true, 'Should queue when updateOnCodeChange is true and codeHash changed');
+  console.log('✅ updateOnCodeChange behavior verified.');
+
+  console.log('--- Test 8: Verify GitHubAPI._scrub() Token Redaction ---');
+  const gh = new GitHubAPI('my_secret_token_value');
+  const scrubbed = gh._scrub('Failed with my_secret_token_value and ghp_1234567890abcdefghij12345');
+  assert(!scrubbed.includes('my_secret_token_value'), 'Must redact instance token');
+  assert(!scrubbed.includes('ghp_1234567890'), 'Must redact ghp_ token pattern');
+  assert(scrubbed.includes('[REDACTED_TOKEN]'), 'Must include redaction placeholder');
+  console.log('✅ GitHubAPI token scrubbing verified.');
+
   console.log('🎉 ALL AUTOMATED TESTS PASSED SUCCESSFULLY!');
 })();

@@ -23,9 +23,14 @@ async function setBadge(text, color) {
 async function showBadgeNotification(text, color, durationMs) {
   await setBadge(text, color);
   if (durationMs) {
-    setTimeout(function () {
-      setBadge('', '');
-    }, durationMs);
+    try {
+      await chrome.alarms.clear('leettogit_clear_badge');
+      chrome.alarms.create('leettogit_clear_badge', {
+        delayInMinutes: Math.max(0.1, durationMs / 60000)
+      });
+    } catch (err) {
+      console.warn('Failed to schedule badge clear alarm:', err);
+    }
   }
 }
 
@@ -48,6 +53,11 @@ chrome.runtime.onInstalled.addListener(async function (details) {
 
 // Alarm Listener
 chrome.alarms.onAlarm.addListener(async function (alarm) {
+  if (alarm.name === 'leettogit_clear_badge') {
+    await setBadge('', '');
+    return;
+  }
+
   if (alarm.name === 'leettogit_queue_alarm') {
     try {
       const queue = await uploadQueue.getQueue();
@@ -146,33 +156,54 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
           }
 
           // Request problem data from content script in active tab
-          chrome.tabs.sendMessage(tab.id, { type: 'GET_PROBLEM_DATA' }, async function (tabResponse) {
-            if (chrome.runtime.lastError || !tabResponse || !tabResponse.data) {
-              sendResponse({
-                success: false,
-                error: 'Could not detect problem on this page. Make sure you are on a LeetCode or GeeksforGeeks problem page.'
-              });
-              return;
-            }
-
-            const data = tabResponse.data;
-            if (!data.code || data.code.trim().length < 5) {
-              sendResponse({ success: false, error: 'No code found in editor to submit.' });
-              return;
-            }
-
-            await setBadge('SYNC', '#3B82F6');
-            const enqueueResult = await uploadQueue.enqueue(data, { force: true });
-            if (!enqueueResult.queued) {
-              await setBadge('', '');
-              sendResponse({ success: false, reason: enqueueResult.reason, message: enqueueResult.message || 'Already queued or synced' });
-              return;
-            }
-
-            await uploadQueue.processQueue();
-            await showBadgeNotification('OK', '#10B981', 3000);
-            sendResponse({ success: true, item: enqueueResult.item });
+          const tabResponse = await new Promise(function (resolve) {
+            chrome.tabs.sendMessage(tab.id, { type: 'GET_PROBLEM_DATA' }, function (res) {
+              if (chrome.runtime.lastError) {
+                resolve({ error: chrome.runtime.lastError.message });
+              } else {
+                resolve(res || {});
+              }
+            });
           });
+
+          if (!tabResponse || tabResponse.error || !tabResponse.data) {
+            sendResponse({
+              success: false,
+              error: 'Could not detect problem on this page. Make sure you are on a supported coding platform problem page.'
+            });
+            return;
+          }
+
+          const data = tabResponse.data;
+          if (!data.code || data.code.trim().length < 5) {
+            sendResponse({ success: false, error: 'No code found in editor to submit.' });
+            return;
+          }
+
+          await setBadge('SYNC', '#3B82F6');
+          const enqueueResult = await uploadQueue.enqueue(data, { force: true });
+          if (!enqueueResult.queued) {
+            await setBadge('', '');
+            sendResponse({ success: false, reason: enqueueResult.reason, message: enqueueResult.message || 'Already queued or synced' });
+            return;
+          }
+
+          try {
+            await uploadQueue.processQueue();
+            const queue = await uploadQueue.getQueue();
+            const latestItem = queue.find(function (it) { return it.id === enqueueResult.item.id; });
+            if (latestItem && latestItem.status === 'failed') {
+              await showBadgeNotification('ERR', '#EF4444', 4000);
+              sendResponse({ success: false, error: latestItem.lastError || 'Failed to upload to GitHub' });
+            } else {
+              await showBadgeNotification('OK', '#10B981', 3000);
+              sendResponse({ success: true, item: enqueueResult.item });
+            }
+          } catch (procErr) {
+            console.error('Manual submit queue processing error:', procErr);
+            await showBadgeNotification('ERR', '#EF4444', 4000);
+            sendResponse({ success: false, error: procErr.message || 'Upload failed' });
+          }
           break;
         }
 

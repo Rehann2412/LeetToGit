@@ -149,6 +149,8 @@
               <option value="" disabled selected>Loading repositories...</option>
             </select>
           </div>
+          <label for="input-manual-repo" style="margin-top: 10px;">Or enter owner/repo manually</label>
+          <input type="text" id="input-manual-repo" placeholder="e.g. octocat/leetcode-solutions" spellcheck="false">
         </div>
 
         <!-- Option B: New Repo -->
@@ -442,6 +444,10 @@
             </div>
           </div>
           <div class="form-group">
+            <label for="settings-manual-repo">Or enter owner/repo manually</label>
+            <input type="text" id="settings-manual-repo" placeholder="e.g. octocat/leetcode-solutions" spellcheck="false">
+          </div>
+          <div class="form-group">
             <label for="settings-branch-input">Branch (default: auto)</label>
             <input type="text" id="settings-branch-input" placeholder="main" spellcheck="false">
           </div>
@@ -488,6 +494,17 @@
             </div>
             <label class="switch">
               <input type="checkbox" id="check-auto-readme" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Update Existing File</span>
+              <span class="toggle-sub">Re-commit if your solution code changes</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-update-on-change">
               <span class="slider"></span>
             </label>
           </div>

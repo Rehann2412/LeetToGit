@@ -49,6 +49,7 @@
   const sectionExisting = document.getElementById('section-existing-repo');
   const sectionNew = document.getElementById('section-new-repo');
   const selectRepo = document.getElementById('select-repo');
+  const inputManualRepo = document.getElementById('input-manual-repo');
   const inputNewRepoName = document.getElementById('input-new-repo-name');
   const checkRepoPrivate = document.getElementById('check-repo-private');
   const btnConfirmRepo = document.getElementById('btn-confirm-repo');
@@ -83,10 +84,12 @@
 
   // Settings
   const settingsRepoSelect = document.getElementById('settings-repo-select');
+  const settingsManualRepo = document.getElementById('settings-manual-repo');
   const settingsBranchInput = document.getElementById('settings-branch-input');
   const selectDirStructure = document.getElementById('select-dir-structure');
   const inputCommitTemplate = document.getElementById('input-commit-template');
   const checkAutoReadme = document.getElementById('check-auto-readme');
+  const checkUpdateOnChange = document.getElementById('check-update-on-change');
   
   // Platform switches for all 9 platforms
   const checkEnableLeetCode = document.getElementById('check-enable-leetcode');
@@ -573,6 +576,13 @@
       if (targetRepo) {
         selectRepo.value = targetRepo;
         settingsRepoSelect.value = targetRepo;
+        const inDropdown = Array.prototype.some.call(settingsRepoSelect.options, function (opt) {
+          return opt.value === targetRepo;
+        });
+        if (!inDropdown) {
+          if (settingsManualRepo) settingsManualRepo.value = targetRepo;
+          if (inputManualRepo) inputManualRepo.value = targetRepo;
+        }
       }
     } catch (err) {
       console.error('Failed to load repos:', err);
@@ -696,13 +706,22 @@
           return;
         }
         const isPrivate = checkRepoPrivate.checked;
-        const created = await gh.createRepo(repoName, isPrivate, 'LeetCode and GeeksforGeeks solutions synced with LeetToGit');
+        const created = await gh.createRepo(repoName, isPrivate, 'Coding solutions synced with LeetToGit');
         finalRepo = created.full_name;
         branch = created.default_branch || 'main';
       } else {
-        finalRepo = selectRepo.value;
+        const manualVal = inputManualRepo ? inputManualRepo.value.trim() : '';
+        if (manualVal) {
+          if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(manualVal)) {
+            showAlert('Please enter a valid repository in owner/repo format.', 'error');
+            return;
+          }
+          finalRepo = manualVal;
+        } else {
+          finalRepo = selectRepo.value;
+        }
         if (!finalRepo) {
-          showAlert('Please select an existing repository from the dropdown.', 'error');
+          showAlert('Please select an existing repository or enter owner/repo manually.', 'error');
           return;
         }
         const [o, r] = finalRepo.split('/');
@@ -899,10 +918,21 @@
 
   // Save Settings Changes
   async function saveSettings() {
+    const manualRepo = settingsManualRepo ? settingsManualRepo.value.trim() : '';
+    let chosenRepo = settingsRepoSelect.value;
+    if (manualRepo) {
+      if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(manualRepo)) {
+        showAlert('Invalid manual repository format. Use owner/repo.', 'error');
+        return;
+      }
+      chosenRepo = manualRepo;
+    }
+
     const settings = {
       directoryStructure: selectDirStructure.value,
       commitTemplate: inputCommitTemplate.value,
       autoCreateReadme: checkAutoReadme.checked,
+      updateOnCodeChange: checkUpdateOnChange ? checkUpdateOnChange.checked : false,
       enableLeetCode: checkEnableLeetCode ? checkEnableLeetCode.checked : true,
       enableGeeksforGeeks: checkEnableGfg ? checkEnableGfg.checked : true,
       enableCodeforces: checkEnableCodeforces ? checkEnableCodeforces.checked : true,
@@ -916,21 +946,27 @@
 
     await chrome.storage.local.set({
       [self.STORAGE_KEYS.SETTINGS]: settings,
-      [self.STORAGE_KEYS.TARGET_REPO]: settingsRepoSelect.value,
+      [self.STORAGE_KEYS.TARGET_REPO]: chosenRepo,
       [self.STORAGE_KEYS.TARGET_BRANCH]: settingsBranchInput.value.trim() || 'main'
     });
 
-    targetRepo = settingsRepoSelect.value;
+    targetRepo = chosenRepo;
     targetBranch = settingsBranchInput.value.trim() || 'main';
     showAlert('Settings saved.', 'success', 2000);
   }
 
+  if (settingsRepoSelect && settingsManualRepo) {
+    settingsRepoSelect.addEventListener('change', function () {
+      settingsManualRepo.value = '';
+    });
+  }
+
   const settingsInputs = [
-    selectDirStructure, inputCommitTemplate, checkAutoReadme,
+    selectDirStructure, inputCommitTemplate, checkAutoReadme, checkUpdateOnChange,
     checkEnableLeetCode, checkEnableGfg, checkEnableCodeforces,
     checkEnableHackerRank, checkEnableCodeChef, checkEnableAtCoder,
     checkEnableHackerEarth, checkEnableNeetCode, checkEnableInterviewBit,
-    settingsRepoSelect, settingsBranchInput
+    settingsRepoSelect, settingsManualRepo, settingsBranchInput
   ];
   settingsInputs.forEach(function (el) {
     if (el) el.addEventListener('change', saveSettings);
@@ -986,6 +1022,7 @@
     if (settings.directoryStructure) selectDirStructure.value = settings.directoryStructure;
     if (settings.commitTemplate) inputCommitTemplate.value = settings.commitTemplate;
     checkAutoReadme.checked = settings.autoCreateReadme !== false;
+    if (checkUpdateOnChange) checkUpdateOnChange.checked = settings.updateOnCodeChange === true;
     
     if (checkEnableLeetCode) checkEnableLeetCode.checked = settings.enableLeetCode !== false;
     if (checkEnableGfg) checkEnableGfg.checked = settings.enableGeeksforGeeks !== false;

@@ -123,8 +123,12 @@ if (fs.existsSync(zipFilePath)) {
 }
 
 try {
-  const psCmd = `powershell -NoProfile -Command "Compress-Archive -Path '${stagingDir}\\*' -DestinationPath '${zipFilePath}' -Force"`;
-  execSync(psCmd, { stdio: 'inherit' });
+  if (process.platform === 'win32') {
+    const psCmd = `powershell -NoProfile -Command "Compress-Archive -Path '${stagingDir}\\*' -DestinationPath '${zipFilePath}' -Force"`;
+    execSync(psCmd, { stdio: 'inherit' });
+  } else {
+    execSync(`zip -r -q "${zipFilePath}" .`, { cwd: stagingDir, stdio: 'inherit' });
+  }
 
   // Clean staging
   fs.rmSync(stagingDir, { recursive: true, force: true });

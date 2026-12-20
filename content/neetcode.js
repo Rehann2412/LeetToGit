@@ -15,45 +15,9 @@
   let isChecking = false;
 
   function showToast(message, type) {
-    let toast = document.getElementById('leettogit-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'leettogit-toast';
-      toast.style.cssText = [
-        'position: fixed',
-        'bottom: 24px',
-        'right: 24px',
-        'z-index: 999999',
-        'padding: 12px 18px',
-        'border-radius: 8px',
-        'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-        'font-size: 13px',
-        'font-weight: 500',
-        'color: #ffffff',
-        'box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25)',
-        'transition: all 0.3s ease',
-        'display: flex',
-        'align-items: center',
-        'gap: 8px',
-        'pointer-events: none'
-      ].join(';');
-      document.body.appendChild(toast);
+    if (window.UTILS && window.UTILS.showToast) {
+      window.UTILS.showToast(message, type, '#9333EA');
     }
-
-    if (type === 'success') toast.style.backgroundColor = '#10B981';
-    else if (type === 'error') toast.style.backgroundColor = '#EF4444';
-    else toast.style.backgroundColor = '#9333EA'; // NeetCode Purple
-
-    toast.textContent = message;
-    toast.style.opacity = '1';
-    toast.style.transform = 'translateY(0)';
-
-    setTimeout(function () {
-      if (toast) {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(10px)';
-      }
-    }, 4000);
   }
 
   function getProblemSlug() {

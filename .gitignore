@@ -24,6 +24,10 @@ yarn-error.log*
 *token*
 *secret*
 
+# Scratch & Logs
+scratch/
+*.log
+
 # OS & Editor Metadata
 .DS_Store
 Thumbs.db
